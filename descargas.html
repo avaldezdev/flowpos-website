@@ -302,7 +302,7 @@
                     <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-blue-600">
                         <div class="flex justify-between items-start mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-gray-800">v3.10.0</h3>
+                                <h3 class="text-2xl font-semibold text-gray-800">v3.11.0</h3>
                                 <p class="text-gray-600">Noviembre 2026</p>
                             </div>
                             <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Actual</span>
@@ -316,23 +316,7 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-green-600 mt-1">•</span>
-                            <span><strong>Ahora se puede ver qué cobra cada lista de precios.</strong> Dentro de la lista, abajo de sus reglas, está el catálogo completo: el precio del producto, el que fija la lista y de qué regla salió. Con buscador, filtro por categoría y exportación a Excel para imprimirla o pasársela a un cliente.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-green-600 mt-1">•</span>
-                            <span><strong>Un cierre de caja mal contado se puede corregir</strong> sin rehacer la caja, y queda registrado quién lo corrigió.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-green-600 mt-1">•</span>
-                            <span><strong>El historial de caja se lee por jornada.</strong> Las sesiones quedan agrupadas por día, y el detalle muestra cuánto se vendió de verdad y por qué medio entró cada guaraní: efectivo, tarjeta, transferencia.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-green-600 mt-1">•</span>
-                            <span><strong>El reporte de cierre se puede mirar antes de imprimirlo</strong>, y elegir si sale en ticket o en hoja A4.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-green-600 mt-1">•</span>
-                            <span><strong>El balcón se maneja entero con el teclado.</strong> Se elige la comanda como primer paso, se cargan los productos y se cobra sin soltar las manos del teclado.</span>
+                            <span><strong>El reporte de cierre de caja muestra el arqueo moneda por moneda.</strong> Antes decía un solo total, que con dólares, guaraníes y reales en el cajón no dice qué billetes había adentro. Ahora cada moneda tiene su renglón con lo esperado, lo contado y si coincide, falta o sobra — en el ticket y en la hoja A4.</span>
                         </li>
                             </ul>
                         </div>
@@ -344,115 +328,55 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>En el mostrador ya no aparece un segundo precio.</strong> Cuando una lista cambia el valor de un producto, la pantalla muestra sólo el precio que se va a cobrar: se sacó el precio anterior tachado del buscador y del carrito, para que el cliente que mira desde el otro lado no vea un precio que no es el suyo. La línea sigue diciendo de qué lista salió.</span>
+                            <span><strong>La cotización que se carga al abrir la caja es la que se usa.</strong> Cargando el dólar y el real juntos, el real quedaba guardado contra la cotización anterior del dólar: el cajón mostraba un valor equivocado aunque los números tipeados fueran correctos.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El cobro termina cuando la venta queda guardada, no cuando sale el último papel.</strong> Con tres copias configuradas, el cajero esperaba cinco segundos de más mirando «Procesando…» sobre una venta que ya estaba cerrada y cobrada.</span>
+                            <span><strong>Contar una moneda con centavos ya no da una diferencia falsa.</strong> Contar R$ 147,50 avisaba «Sobra R$ 14.602,50» y no dejaba cerrar tranquilo.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Una caja contada en varias monedas ya cierra bien.</strong></span>
+                            <span><strong>Al cobrar en otra moneda, el importe sugerido ya viene exacto.</strong> Antes lo redondeaba al billete entero —una venta de US$ 15 a 5,90 por dólar sugería R$ 89 en vez de R$ 88,50— y el cajero tenía que corregirlo a mano en el caso más común, además de generar un vuelto que nadie había pedido.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El cierre suma los cobros con tarjeta de su propia sesión</strong>, y no los que cayeron en la misma franja horaria.</span>
+                            <span><strong>El reporte de cierre dice la moneda de cada importe.</strong> En un negocio con libros en dólares rotulaba todo «Gs», y los movimientos en otra moneda salían con el rótulo equivocado. Tampoco borra más los centavos.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El filtro de fechas del historial de caja busca en todo el historial</strong>, no sólo en la página que está a la vista.</span>
+                            <span><strong>Las horas del reporte de cierre coinciden con la sesión.</strong> Los movimientos de venta salían tres horas adelantados: una caja abierta a las 10:33 mostraba ventas a las 13:33.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Buscar un cliente por cédula o RUC completo ahora lo encuentra</strong>, escribiendo el guión y el dígito verificador.</span>
+                            <span><strong>Al cargar un producto por peso, el cursor va directo a la cantidad.</strong> Se reportaba como «no acepta la coma, sólo enteros»: la cantidad siempre aceptó decimales, pero la pantalla mandaba al campo del precio, que en guaraníes es entero. Ahora se toca el producto, se escribe el peso encima y Enter.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>La cédula y el RUC de una misma persona son el mismo cliente</strong> al facturar.</span>
+                            <span><strong>El buscador queda limpio después de agregar un producto.</strong> Pasaba por los tres caminos —tocando la tarjeta, con Enter sobre ella y con el lector—: quedaba el texto del producto anterior y había que borrarlo a mano. Si el producto NO se pudo agregar (sin stock, por ejemplo) el texto se conserva, para que el cartel de error siga teniendo contexto.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Con cliente ocasional, el sistema pide los datos del cliente</strong> en vez de emitir a RUC 0.</span>
+                            <span><strong>El POS de grilla frena el cobro si una línea se pasa del stock.</strong> La grilla restaura el carrito al abrirse, y también se cargan carritos desde un pedido: esas líneas no pasaban por el control, así que el freno llegaba del servidor recién después de elegir el comprobante, con el cliente esperando y sin decir qué línea era.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Los avisos salen arriba de la pantalla</strong> y dejan de taparte los botones de Imprimir, Guardar y Confirmar.</span>
+                            <span><strong>En el balcón, los productos por peso entran con su unidad.</strong> Un kilo de mandioca entraba como «un» y entero, y el campo de cantidad rechazaba la coma de verdad.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Cuando una terminal queda atrasada respecto de la caja principal</strong>, el aviso dice qué hacer y permite reintentar, en vez de sólo informar el problema.</span>
+                            <span><strong>En el balcón, la ficha de comanda ya no descoloca la fila del pie.</strong> Quedaba más alta que los botones de al lado y con el texto partido en dos renglones. Ahora muestra sólo el número de comanda; que tenga un pedido abierto lo dice el color ámbar, y el detalle aparece al pasar el mouse.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Al abrir y cerrar la caja, el importe se escribe sin sorpresas</strong>: el número dejó de repetirse formateado debajo del campo.</span>
+                            <span><strong>Facturar desde un ticket de comanda ya pide los datos del cliente.</strong> El formulario se abría con «Cliente Ocasional · CI: 0» clavado y sin dónde cargar a quien de verdad pedía la factura.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El buscador del balcón no se va de pantalla</strong> y se limpia solo después de cargar cada producto.</span>
+                            <span><strong>La factura recién emitida pasa por la vista previa.</strong> Convertir un ticket en factura mandaba el comprobante directo a la impresora, aunque la configuración pidiera verlo antes. (Con la impresión automática encendida, los dos caminos imprimen de una, que es lo correcto para esa opción.)</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El módulo de Producción se llama por lo que hace</strong>, y sus pestañas también.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>En los formularios preimpresos, cada vía puede tener su propio alto</strong>, y configurar la hoja es más simple.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Toda la aplicación llama «Configuración» a la pantalla de Configuración.</strong> Algunos avisos mandaban a «Ajustes», que es otra cosa.</span>
-                        </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-orange-700 mb-2 flex items-center space-x-2">
-                                <i data-lucide="wrench" width="18" height="18"></i>
-                                <span>Correcciones</span>
-                            </h4>
-                            <ul class="space-y-1 text-gray-700 ml-6">
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Un producto sin costo cargado ya no se cobra a Gs. 0.</strong> Si una lista calcula sobre el costo y el producto no tiene costo, se cobra su precio normal en vez de cero. La pantalla de precios de la lista marca esos productos para que se les pueda cargar el costo.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Una promoción con fechas ahora se aplica</strong> aunque se haya creado después de la regla permanente. Antes dependía del orden en que se hubieran cargado las reglas.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Al elegir la lista de precios de una venta, ya no aparece dos veces la misma lista.</strong></span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Administrar listas de precios exige de verdad el permiso</strong>, incluso desde una terminal en red.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>El PDF del ticket de caja salía en blanco.</strong></span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Al cobrar una factura, un error dejaba el punto de venta congelado en «Procesando…».</strong> Ahora el aviso se ve y el botón vuelve.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>La comanda del balcón dejó de repetir el pago y de ocupar la pantalla entera</strong>, y muestra lo que necesita el mostrador en vez de los controles del depósito.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>En el balcón, ESC cierra una ventana por vez</strong>, y el botón que anula un pedido dice que lo anula.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Crear un pedido de balcón ya no pasa por una segunda ventana</strong> que no preguntaba nada, y editarlo guarda los cambios conservando su comanda.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>El balcón en modo grilla también arranca eligiendo la comanda</strong>, igual que el modo clásico: ya no se puede llenar el carrito y enterarse al final de que la comanda estaba ocupada.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Cargar un timbrado que ya existe explica el problema</strong> en vez de mostrar un error del sistema.</span>
+                            <span><strong>En pedidos y presupuestos, la tarjeta del total mide siempre lo mismo.</strong> Crecía con el número, así que un total grande corría media pantalla respecto de uno chico; ahora lo que se adapta es el tamaño del número.</span>
                         </li>
                             </ul>
                         </div>
@@ -468,6 +392,43 @@
                         </summary>
                         <div class="p-6 pt-0 space-y-6 border-t">
                             <!-- FLOWPOS:RELEASE:HISTORY:START -->
+                            <div class="border-l-4 border-gray-300 pl-4">
+                                <h3 class="text-lg font-semibold text-gray-800">v3.10.0</h3>
+                                <p class="text-sm text-gray-600 mb-2">Noviembre 2026</p>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• Ahora se puede ver qué cobra cada lista de precios. Dentro de la lista, abajo de sus reglas, está el catálogo completo: el precio del producto, el que fija la lista y de qué regla salió. Con buscador, filtro por categoría y exportación a Excel para imprimirla o pasársela a un cliente.</li>
+                        <li>• Un cierre de caja mal contado se puede corregir sin rehacer la caja, y queda registrado quién lo corrigió.</li>
+                        <li>• El historial de caja se lee por jornada. Las sesiones quedan agrupadas por día, y el detalle muestra cuánto se vendió de verdad y por qué medio entró cada guaraní: efectivo, tarjeta, transferencia.</li>
+                        <li>• El reporte de cierre se puede mirar antes de imprimirlo, y elegir si sale en ticket o en hoja A4.</li>
+                        <li>• El balcón se maneja entero con el teclado. Se elige la comanda como primer paso, se cargan los productos y se cobra sin soltar las manos del teclado.</li>
+                        <li>• En el mostrador ya no aparece un segundo precio. Cuando una lista cambia el valor de un producto, la pantalla muestra sólo el precio que se va a cobrar: se sacó el precio anterior tachado del buscador y del carrito, para que el cliente que mira desde el otro lado no vea un precio que no es el suyo. La línea sigue diciendo de qué lista salió.</li>
+                        <li>• El cobro termina cuando la venta queda guardada, no cuando sale el último papel. Con tres copias configuradas, el cajero esperaba cinco segundos de más mirando «Procesando…» sobre una venta que ya estaba cerrada y cobrada.</li>
+                        <li>• Una caja contada en varias monedas ya cierra bien.</li>
+                        <li>• El cierre suma los cobros con tarjeta de su propia sesión, y no los que cayeron en la misma franja horaria.</li>
+                        <li>• El filtro de fechas del historial de caja busca en todo el historial, no sólo en la página que está a la vista.</li>
+                        <li>• Buscar un cliente por cédula o RUC completo ahora lo encuentra, escribiendo el guión y el dígito verificador.</li>
+                        <li>• La cédula y el RUC de una misma persona son el mismo cliente al facturar.</li>
+                        <li>• Con cliente ocasional, el sistema pide los datos del cliente en vez de emitir a RUC 0.</li>
+                        <li>• Los avisos salen arriba de la pantalla y dejan de taparte los botones de Imprimir, Guardar y Confirmar.</li>
+                        <li>• Cuando una terminal queda atrasada respecto de la caja principal, el aviso dice qué hacer y permite reintentar, en vez de sólo informar el problema.</li>
+                        <li>• Al abrir y cerrar la caja, el importe se escribe sin sorpresas: el número dejó de repetirse formateado debajo del campo.</li>
+                        <li>• El buscador del balcón no se va de pantalla y se limpia solo después de cargar cada producto.</li>
+                        <li>• El módulo de Producción se llama por lo que hace, y sus pestañas también.</li>
+                        <li>• En los formularios preimpresos, cada vía puede tener su propio alto, y configurar la hoja es más simple.</li>
+                        <li>• Toda la aplicación llama «Configuración» a la pantalla de Configuración. Algunos avisos mandaban a «Ajustes», que es otra cosa.</li>
+                        <li>• Un producto sin costo cargado ya no se cobra a Gs. 0. Si una lista calcula sobre el costo y el producto no tiene costo, se cobra su precio normal en vez de cero. La pantalla de precios de la lista marca esos productos para que se les pueda cargar el costo.</li>
+                        <li>• Una promoción con fechas ahora se aplica aunque se haya creado después de la regla permanente. Antes dependía del orden en que se hubieran cargado las reglas.</li>
+                        <li>• Al elegir la lista de precios de una venta, ya no aparece dos veces la misma lista.</li>
+                        <li>• Administrar listas de precios exige de verdad el permiso, incluso desde una terminal en red.</li>
+                        <li>• El PDF del ticket de caja salía en blanco.</li>
+                        <li>• Al cobrar una factura, un error dejaba el punto de venta congelado en «Procesando…». Ahora el aviso se ve y el botón vuelve.</li>
+                        <li>• La comanda del balcón dejó de repetir el pago y de ocupar la pantalla entera, y muestra lo que necesita el mostrador en vez de los controles del depósito.</li>
+                        <li>• En el balcón, ESC cierra una ventana por vez, y el botón que anula un pedido dice que lo anula.</li>
+                        <li>• Crear un pedido de balcón ya no pasa por una segunda ventana que no preguntaba nada, y editarlo guarda los cambios conservando su comanda.</li>
+                        <li>• El balcón en modo grilla también arranca eligiendo la comanda, igual que el modo clásico: ya no se puede llenar el carrito y enterarse al final de que la comanda estaba ocupada.</li>
+                        <li>• Cargar un timbrado que ya existe explica el problema en vez de mostrar un error del sistema.</li>
+                                </ul>
+                            </div>
                             <div class="border-l-4 border-gray-300 pl-4">
                                 <h3 class="text-lg font-semibold text-gray-800">v3.9.1</h3>
                                 <p class="text-sm text-gray-600 mb-2">Noviembre 2026</p>
