@@ -302,7 +302,7 @@
                     <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-blue-600">
                         <div class="flex justify-between items-start mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-gray-800">v3.11.0</h3>
+                                <h3 class="text-2xl font-semibold text-gray-800">v3.11.1</h3>
                                 <p class="text-gray-600">Noviembre 2026</p>
                             </div>
                             <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Actual</span>
@@ -316,7 +316,7 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-green-600 mt-1">•</span>
-                            <span><strong>El reporte de cierre de caja muestra el arqueo moneda por moneda.</strong> Antes decía un solo total, que con dólares, guaraníes y reales en el cajón no dice qué billetes había adentro. Ahora cada moneda tiene su renglón con lo esperado, lo contado y si coincide, falta o sobra — en el ticket y en la hoja A4.</span>
+                            <span><strong>Ahora podés corregir el teléfono y la ciudad de tu cuenta desde Configuración → Licencia.</strong> Son los datos por los que soporte te escribe. Hasta ahora se cargaban una sola vez, en el cartel que aparece al abrir el sistema, y si quedaban mal no había dónde arreglarlos. En el bloque nuevo se ven los que están guardados, se reemplazan, y se borran vaciando el campo.</span>
                         </li>
                             </ul>
                         </div>
@@ -328,55 +328,19 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>La cotización que se carga al abrir la caja es la que se usa.</strong> Cargando el dólar y el real juntos, el real quedaba guardado contra la cotización anterior del dólar: el cajón mostraba un valor equivocado aunque los números tipeados fueran correctos.</span>
+                            <span><strong>En los carteles que piden datos, Enter pasa al campo siguiente.</strong> Desde el último campo salta al botón Guardar, y recién ahí Enter guarda; las flechas ↑↓ también van y vienen entre los campos. Así se completan sin soltar el teclado, y un Enter suelto —el que manda el lector de códigos al terminar una lectura— no envía un formulario a medio llenar.</span>
                         </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-orange-700 mb-2 flex items-center space-x-2">
+                                <i data-lucide="wrench" width="18" height="18"></i>
+                                <span>Correcciones</span>
+                            </h4>
+                            <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Contar una moneda con centavos ya no da una diferencia falsa.</strong> Contar R$ 147,50 avisaba «Sobra R$ 14.602,50» y no dejaba cerrar tranquilo.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Al cobrar en otra moneda, el importe sugerido ya viene exacto.</strong> Antes lo redondeaba al billete entero —una venta de US$ 15 a 5,90 por dólar sugería R$ 89 en vez de R$ 88,50— y el cajero tenía que corregirlo a mano en el caso más común, además de generar un vuelto que nadie había pedido.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El reporte de cierre dice la moneda de cada importe.</strong> En un negocio con libros en dólares rotulaba todo «Gs», y los movimientos en otra moneda salían con el rótulo equivocado. Tampoco borra más los centavos.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Las horas del reporte de cierre coinciden con la sesión.</strong> Los movimientos de venta salían tres horas adelantados: una caja abierta a las 10:33 mostraba ventas a las 13:33.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Al cargar un producto por peso, el cursor va directo a la cantidad.</strong> Se reportaba como «no acepta la coma, sólo enteros»: la cantidad siempre aceptó decimales, pero la pantalla mandaba al campo del precio, que en guaraníes es entero. Ahora se toca el producto, se escribe el peso encima y Enter.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El buscador queda limpio después de agregar un producto.</strong> Pasaba por los tres caminos —tocando la tarjeta, con Enter sobre ella y con el lector—: quedaba el texto del producto anterior y había que borrarlo a mano. Si el producto NO se pudo agregar (sin stock, por ejemplo) el texto se conserva, para que el cartel de error siga teniendo contexto.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>El POS de grilla frena el cobro si una línea se pasa del stock.</strong> La grilla restaura el carrito al abrirse, y también se cargan carritos desde un pedido: esas líneas no pasaban por el control, así que el freno llegaba del servidor recién después de elegir el comprobante, con el cliente esperando y sin decir qué línea era.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>En el balcón, los productos por peso entran con su unidad.</strong> Un kilo de mandioca entraba como «un» y entero, y el campo de cantidad rechazaba la coma de verdad.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>En el balcón, la ficha de comanda ya no descoloca la fila del pie.</strong> Quedaba más alta que los botones de al lado y con el texto partido en dos renglones. Ahora muestra sólo el número de comanda; que tenga un pedido abierto lo dice el color ámbar, y el detalle aparece al pasar el mouse.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Facturar desde un ticket de comanda ya pide los datos del cliente.</strong> El formulario se abría con «Cliente Ocasional · CI: 0» clavado y sin dónde cargar a quien de verdad pedía la factura.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>La factura recién emitida pasa por la vista previa.</strong> Convertir un ticket en factura mandaba el comprobante directo a la impresora, aunque la configuración pidiera verlo antes. (Con la impresión automática encendida, los dos caminos imprimen de una, que es lo correcto para esa opción.)</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>En pedidos y presupuestos, la tarjeta del total mide siempre lo mismo.</strong> Crecía con el número, así que un total grande corría media pantalla respecto de uno chico; ahora lo que se adapta es el tamaño del número.</span>
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>Lo que tipeás en un cartel ya no se va a la pantalla de atrás.</strong> Al abrir el sistema, el cartel que pide los datos del negocio aparece sobre el ingreso de PIN: los números se iban al PIN —que se envía solo al cuarto dígito— y el campo del cartel quedaba vacío. Pasaba lo mismo al recuperar el PIN. Ahora, con cualquier cartel abierto, las teclas son suyas.</span>
                         </li>
                             </ul>
                         </div>
@@ -392,6 +356,26 @@
                         </summary>
                         <div class="p-6 pt-0 space-y-6 border-t">
                             <!-- FLOWPOS:RELEASE:HISTORY:START -->
+                            <div class="border-l-4 border-gray-300 pl-4">
+                                <h3 class="text-lg font-semibold text-gray-800">v3.11.0</h3>
+                                <p class="text-sm text-gray-600 mb-2">Noviembre 2026</p>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• El reporte de cierre de caja muestra el arqueo moneda por moneda. Antes decía un solo total, que con dólares, guaraníes y reales en el cajón no dice qué billetes había adentro. Ahora cada moneda tiene su renglón con lo esperado, lo contado y si coincide, falta o sobra — en el ticket y en la hoja A4.</li>
+                        <li>• La cotización que se carga al abrir la caja es la que se usa. Cargando el dólar y el real juntos, el real quedaba guardado contra la cotización anterior del dólar: el cajón mostraba un valor equivocado aunque los números tipeados fueran correctos.</li>
+                        <li>• Contar una moneda con centavos ya no da una diferencia falsa. Contar R$ 147,50 avisaba «Sobra R$ 14.602,50» y no dejaba cerrar tranquilo.</li>
+                        <li>• Al cobrar en otra moneda, el importe sugerido ya viene exacto. Antes lo redondeaba al billete entero —una venta de US$ 15 a 5,90 por dólar sugería R$ 89 en vez de R$ 88,50— y el cajero tenía que corregirlo a mano en el caso más común, además de generar un vuelto que nadie había pedido.</li>
+                        <li>• El reporte de cierre dice la moneda de cada importe. En un negocio con libros en dólares rotulaba todo «Gs», y los movimientos en otra moneda salían con el rótulo equivocado. Tampoco borra más los centavos.</li>
+                        <li>• Las horas del reporte de cierre coinciden con la sesión. Los movimientos de venta salían tres horas adelantados: una caja abierta a las 10:33 mostraba ventas a las 13:33.</li>
+                        <li>• Al cargar un producto por peso, el cursor va directo a la cantidad. Se reportaba como «no acepta la coma, sólo enteros»: la cantidad siempre aceptó decimales, pero la pantalla mandaba al campo del precio, que en guaraníes es entero. Ahora se toca el producto, se escribe el peso encima y Enter.</li>
+                        <li>• El buscador queda limpio después de agregar un producto. Pasaba por los tres caminos —tocando la tarjeta, con Enter sobre ella y con el lector—: quedaba el texto del producto anterior y había que borrarlo a mano. Si el producto NO se pudo agregar (sin stock, por ejemplo) el texto se conserva, para que el cartel de error siga teniendo contexto.</li>
+                        <li>• El POS de grilla frena el cobro si una línea se pasa del stock. La grilla restaura el carrito al abrirse, y también se cargan carritos desde un pedido: esas líneas no pasaban por el control, así que el freno llegaba del servidor recién después de elegir el comprobante, con el cliente esperando y sin decir qué línea era.</li>
+                        <li>• En el balcón, los productos por peso entran con su unidad. Un kilo de mandioca entraba como «un» y entero, y el campo de cantidad rechazaba la coma de verdad.</li>
+                        <li>• En el balcón, la ficha de comanda ya no descoloca la fila del pie. Quedaba más alta que los botones de al lado y con el texto partido en dos renglones. Ahora muestra sólo el número de comanda; que tenga un pedido abierto lo dice el color ámbar, y el detalle aparece al pasar el mouse.</li>
+                        <li>• Facturar desde un ticket de comanda ya pide los datos del cliente. El formulario se abría con «Cliente Ocasional · CI: 0» clavado y sin dónde cargar a quien de verdad pedía la factura.</li>
+                        <li>• La factura recién emitida pasa por la vista previa. Convertir un ticket en factura mandaba el comprobante directo a la impresora, aunque la configuración pidiera verlo antes. (Con la impresión automática encendida, los dos caminos imprimen de una, que es lo correcto para esa opción.)</li>
+                        <li>• En pedidos y presupuestos, la tarjeta del total mide siempre lo mismo. Crecía con el número, así que un total grande corría media pantalla respecto de uno chico; ahora lo que se adapta es el tamaño del número.</li>
+                                </ul>
+                            </div>
                             <div class="border-l-4 border-gray-300 pl-4">
                                 <h3 class="text-lg font-semibold text-gray-800">v3.10.0</h3>
                                 <p class="text-sm text-gray-600 mb-2">Noviembre 2026</p>
