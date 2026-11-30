@@ -302,7 +302,7 @@
                     <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-blue-600">
                         <div class="flex justify-between items-start mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-gray-800">v3.11.1</h3>
+                                <h3 class="text-2xl font-semibold text-gray-800">v3.12.0</h3>
                                 <p class="text-gray-600">Noviembre 2026</p>
                             </div>
                             <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Actual</span>
@@ -316,7 +316,15 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-green-600 mt-1">•</span>
-                            <span><strong>Ahora podés corregir el teléfono y la ciudad de tu cuenta desde Configuración → Licencia.</strong> Son los datos por los que soporte te escribe. Hasta ahora se cargaban una sola vez, en el cartel que aparece al abrir el sistema, y si quedaban mal no había dónde arreglarlos. En el bloque nuevo se ven los que están guardados, se reemplazan, y se borran vaciando el campo.</span>
+                            <span><strong>El historial de Ventas se filtra por rango de fechas.</strong> Para saber cuánto se vendió a crédito en un mes no quedaba más que ir página por página sumando a mano. Ahora el filtro tiene «Hoy», «Ayer», «Esta semana», «Este mes» y «Mes pasado», más los dos calendarios para cualquier rango; y abajo de la tabla aparece el total de lo filtrado, así que «Este mes» + «Crédito» da el número de una.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-600 mt-1">•</span>
+                            <span><strong>Los retiros del cajón se cargan eligiendo un motivo, y el cierre los abre uno por uno.</strong> Antes «Retiros manuales» era un solo número con un texto libre al lado —«retiro», «para el almuerzo», «sangria»—: prosa que no se agrupa ni se suma, justo en la categoría que más le importa al dueño. Ahora se elige el motivo primero y el informe de cierre muestra «Sangría / retiro a caja fuerte», «Adelanto a empleado» y los demás por separado, cada uno con su total. Los motivos se administran en Configuración › Caja.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-600 mt-1">•</span>
+                            <span><strong>El cierre de caja dice de dónde vino cada entrada y de qué se trató cada salida.</strong> «Entradas» mezclaba tres cosas distintas: un cobro de crédito es plata de una venta vieja que ya se contó el día que se hizo, una entrada manual suele ser plata que puso el dueño para tener sencillo, y lo que viene de tesorería ya era del negocio y sólo cambió de lugar. «Salidas» era un número y nada más: no se sabía si fue un gasto, una compra, plata devuelta a un cliente o un retiro del mostrador. Ahora los dos bloques se abren por tipo, en el ticket y en la hoja A4.</span>
                         </li>
                             </ul>
                         </div>
@@ -328,7 +336,19 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>En los carteles que piden datos, Enter pasa al campo siguiente.</strong> Desde el último campo salta al botón Guardar, y recién ahí Enter guarda; las flechas ↑↓ también van y vienen entre los campos. Así se completan sin soltar el teclado, y un Enter suelto —el que manda el lector de códigos al terminar una lectura— no envía un formulario a medio llenar.</span>
+                            <span><strong>El filtro de Ventas y el de Productos se ven en una sola pantalla.</strong> Eran una columna angosta que crecía hacia abajo hasta salirse; ahora se despliegan a lo ancho en dos columnas, con línea divisoria entre los grupos y letra más grande. Los colores también se ordenaron: «Todos» ya no se pinta de azul, porque «Todos» es justamente no filtrar — el color quedó reservado para los filtros que sí están recortando algo, así de un vistazo se ve qué hay puesto.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-blue-600 mt-1">•</span>
+                            <span><strong>Cobrar una venta a crédito ya no se registra por error en efectivo.</strong> El modal de pago abría con el foco en «Efectivo» y el total cargado, así que el gesto de siempre —Enter, Enter— registraba en efectivo la venta a crédito de un cliente con línea: la deuda no quedaba anotada y el cajón cerraba faltante, sin ningún aviso. Ahora un cliente con línea abre directamente en crédito, el botón dice qué confirma, y el modal no cambia de tamaño mientras se cobra.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-blue-600 mt-1">•</span>
+                            <span><strong>El teclado recorre el cobro por filas.</strong> Flechas arriba y abajo para cambiar de fila, izquierda y derecha dentro de una. «Volver» entra en el recorrido —antes sólo se alcanzaba con el mouse— y se llega a él con la flecha izquierda.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-blue-600 mt-1">•</span>
+                            <span><strong>La barra de Productos quedó igual que la de Clientes.</strong> Exportar, Importar e Imágenes estaban del otro lado del buscador, y Productos era el único módulo así. Además se fue el botón «Acciones», que estaba gris y sin uso casi todo el tiempo: ahora, al tildar productos, los botones de la izquierda dejan su lugar a lo que se puede hacer con esa selección.</span>
                         </li>
                             </ul>
                         </div>
@@ -340,7 +360,27 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-orange-600 mt-1">•</span>
-                            <span><strong>Lo que tipeás en un cartel ya no se va a la pantalla de atrás.</strong> Al abrir el sistema, el cartel que pide los datos del negocio aparece sobre el ingreso de PIN: los números se iban al PIN —que se envía solo al cuarto dígito— y el campo del cartel quedaba vacío. Pasaba lo mismo al recuperar el PIN. Ahora, con cualquier cartel abierto, las teclas son suyas.</span>
+                            <span><strong>Un vendedor podía ver las ventas de todos escribiendo en el buscador.</strong> El recorte «cada vendedor ve sólo lo suyo» se aplicaba bien hasta que se usaba el buscador: ahí volvía a mostrar el historial completo, y el total de abajo también. Con el buscador vacío todo se veía correcto, por eso costaba notarlo.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>La parte de abajo del filtro ya no queda fuera de la pantalla.</strong> En una ventana chica el panel de filtros crecía hacia abajo hasta salirse, sin barra de scroll con la que llegar: esa parte del filtro no se podía usar. Corregido en las quince pantallas que tienen filtro.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>En Productos, el filtro ya no se corta por la izquierda.</strong> Con la ventana angosta el panel arrancaba antes del borde del contenido y la columna de Categoría, Unidad y Tipo de producto directamente no se veía. Ahora se achica con la ventana y, si no hay lugar para dos columnas, pasa a una.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>No se puede archivar una caja que tiene el turno abierto.</strong> Era la forma de fabricar una sesión huérfana: la caja desaparecía de la pantalla de apertura y esa sesión quedaba viva donde nadie la ve, sin poder cerrarse desde ninguna pantalla, con su efectivo sin llegar nunca a Tesorería y el cajero sin poder abrir otra.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>Cerrar la caja de otro exige ser administrador de verdad.</strong> El permiso se leía del dato que mandaba la pantalla, y en una terminal en red eso lo escribe la propia terminal: un cajero podía declararse administrador y cerrar la caja de cualquiera. Ahora se lee de la sesión real, y el cierre forzado guarda el arqueo completo en vez de dejarlo vacío.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>La ficha del producto muestra su unidad aunque esté dada de baja.</strong> Un negocio no encontraba «Unidad» en el selector porque la habían dado de baja, creó otra igual, y los productos importados quedaron apuntando a la vieja: la ficha abría con el campo en blanco y guardar la cambiaba sin querer.</span>
                         </li>
                             </ul>
                         </div>
@@ -356,6 +396,15 @@
                         </summary>
                         <div class="p-6 pt-0 space-y-6 border-t">
                             <!-- FLOWPOS:RELEASE:HISTORY:START -->
+                            <div class="border-l-4 border-gray-300 pl-4">
+                                <h3 class="text-lg font-semibold text-gray-800">v3.11.1</h3>
+                                <p class="text-sm text-gray-600 mb-2">Noviembre 2026</p>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• Ahora podés corregir el teléfono y la ciudad de tu cuenta desde Configuración → Licencia. Son los datos por los que soporte te escribe. Hasta ahora se cargaban una sola vez, en el cartel que aparece al abrir el sistema, y si quedaban mal no había dónde arreglarlos. En el bloque nuevo se ven los que están guardados, se reemplazan, y se borran vaciando el campo.</li>
+                        <li>• En los carteles que piden datos, Enter pasa al campo siguiente. Desde el último campo salta al botón Guardar, y recién ahí Enter guarda; las flechas ↑↓ también van y vienen entre los campos. Así se completan sin soltar el teclado, y un Enter suelto —el que manda el lector de códigos al terminar una lectura— no envía un formulario a medio llenar.</li>
+                        <li>• Lo que tipeás en un cartel ya no se va a la pantalla de atrás. Al abrir el sistema, el cartel que pide los datos del negocio aparece sobre el ingreso de PIN: los números se iban al PIN —que se envía solo al cuarto dígito— y el campo del cartel quedaba vacío. Pasaba lo mismo al recuperar el PIN. Ahora, con cualquier cartel abierto, las teclas son suyas.</li>
+                                </ul>
+                            </div>
                             <div class="border-l-4 border-gray-300 pl-4">
                                 <h3 class="text-lg font-semibold text-gray-800">v3.11.0</h3>
                                 <p class="text-sm text-gray-600 mb-2">Noviembre 2026</p>
