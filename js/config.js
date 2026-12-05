@@ -14,8 +14,8 @@ window.FLOWPOS_CONFIG = {
   // CONFIGURACIÓN PRINCIPAL - Solo cambiar aquí para nuevas versiones
   // ============================================================================
 
-  version: '3.12.0',
-  releaseDate: '2026-11-30',
+  version: '3.13.0',
+  releaseDate: '2026-12-05',
 
   // ============================================================================
   // REPOSITORIO
