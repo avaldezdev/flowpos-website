@@ -16,13 +16,13 @@ window.FLOWPOS_TRACKING = {
   ga4: 'G-TB865NGFSX',
 
   // Google Ads — formato AW-123456789
-  googleAds: '',
+  googleAds: 'AW-1009433211',
 
   // Etiquetas de conversión de Google Ads.
   // Pegá el valor COMPLETO que te da Google, con la barra: 'AW-123456789/AbC-D_efGh'
   conversiones: {
-    descarga: '',
-    whatsapp: ''
+    descarga: 'AW-1009433211/qp2PCLC93cYdEPv0quED',
+    whatsapp: 'AW-1009433211/IH6CCK293cYdEPv0quED'
   },
 
   // Meta (Facebook) Pixel — solo números, ~15 dígitos

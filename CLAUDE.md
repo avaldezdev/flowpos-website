@@ -441,14 +441,24 @@ nueva, reemplazarlo, bumpear el `?v=` en las páginas y volver a mirar que los i
 las animaciones sigan saliendo.
 
 **CSP Whitelist** (in `nginx.conf`, mirrored in `netlify.toml`):
-- script-src: **googletagmanager.com, google-analytics.com, connect.facebook.net**
+- script-src: **googletagmanager.com, google-analytics.com, googleadservices.com,
+  googleads.g.doubleclick.net, connect.facebook.net**
   (⚠️ `cdn.tailwindcss.com` y `unpkg.com` se sacaron el 2026-10-19 junto con los CDN)
 - style-src: solo `'self'` y `'unsafe-inline'`
 - connect-src: api.github.com, **api.flowpos.com.py** (session check for the
   "Mi cuenta" button), googletagmanager.com, google-analytics.com,
-  analytics.google.com, stats.g.doubleclick.net, google.com,
-  td.doubleclick.net, connect.facebook.net, facebook.com
-- frame-src: td.doubleclick.net, googletagmanager.com, facebook.com
+  analytics.google.com, stats.g.doubleclick.net, google.com, google.com.py,
+  td.doubleclick.net, googleads.g.doubleclick.net, googleadservices.com,
+  pagead2.googlesyndication.com, connect.facebook.net, facebook.com
+- frame-src: td.doubleclick.net, bid.g.doubleclick.net, googletagmanager.com,
+  googleadservices.com, facebook.com
+
+⚠️ **`googleadservices.com` y `googleads.g.doubleclick.net` son de la conversión de
+Google Ads, no de GA4.** Se agregaron el 2026-12-06, al pegar el `AW-` en
+`tracking.js`. GA4 andaba perfecto sin ellos: el `page_view` sale por
+`googletagmanager.com`. Pero el `gtag('event','conversion', …)` carga
+`conversion_async.js` de `googleadservices.com`, así que sin esas dos líneas las
+conversiones se bloquean **en silencio** — se paga la campaña y Ads informa cero.
 
 ⚠️ The ad and analytics domains are already whitelisted **in both files**. Without
 them the pixels fail silently — the page looks fine and nothing is ever measured,
