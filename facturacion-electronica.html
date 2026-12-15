@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hacé facturas electrónicas y notas de crédito desde el navegador, sin instalar nada. Gs 99.000 por mes, IVA incluido, hasta 250 documentos.">
+
+    <link rel="canonical" href="https://flowpos.com.py/facturacion-electronica.html">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FlowPOS">
+    <meta property="og:locale" content="es_PY">
+    <meta property="og:url" content="https://flowpos.com.py/facturacion-electronica.html">
+    <meta property="og:title" content="Facturación electrónica en Paraguay | FlowPOS">
+    <meta property="og:description" content="Hacé facturas electrónicas y notas de crédito desde el navegador, sin instalar nada. Gs 99.000 por mes, IVA incluido, hasta 250 documentos.">
+    <meta property="og:image" content="https://flowpos.com.py/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FlowPOS — sistema de punto de venta y facturación para Paraguay">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Facturación electrónica en Paraguay | FlowPOS">
+    <meta name="twitter:description" content="Hacé facturas electrónicas y notas de crédito desde el navegador, sin instalar nada. Gs 99.000 por mes, IVA incluido, hasta 250 documentos.">
+    <meta name="twitter:image" content="https://flowpos.com.py/assets/images/og-image.png">
+
+    <link rel="icon" href="/isotipo.svg" type="image/svg+xml">
+    <title>Facturación electrónica en Paraguay | FlowPOS</title>
+
+    <!-- Migas de pan: le dicen a Google dónde está esta página dentro del sitio. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://flowpos.com.py/" },
+        { "@type": "ListItem", "position": 2, "name": "Facturación electrónica", "item": "https://flowpos.com.py/facturacion-electronica.html" }
+      ]
+    }
+    </script>
+
+    <!-- Copia palabra por palabra de las preguntas de abajo: si se edita una, editar las dos. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Tengo que tener FlowPOS instalado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La facturación electrónica se usa desde el navegador y se contrata sola. Si ya usás FlowPOS en tu computadora, podés tener los dos servicios con la misma cuenta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La factura electrónica viene con mi plan de FlowPOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Los planes Profesional y Total incluyen la factura en papel con timbrado, autoimpresor o preimpresa. La electrónica es un plan aparte de Gs 99.000 por mes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si hago más de 250 facturas en un mes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seguís facturando: no se corta. Te escribimos para ver qué te conviene."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La DNIT no tiene un sistema gratuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, se llama e-Kuatia'i y está pensado para contribuyentes pequeños, con un solo local y un solo punto de expedición. Si hacés pocas facturas, puede alcanzarte. FlowPOS te sirve si querés tus productos y clientes guardados y alguien que te responda por WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si el sistema de la SET no responde?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La factura queda guardada y se vuelve a enviar sola. En la lista ves si está enviándose, aprobada o rechazada, y por qué."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es seguro cargar mi certificado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se guarda cifrado y se usa solamente para firmar tus facturas. La clave que lo abre está guardada en otro lugar."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css?v=20260903">
+    <script defer src="vendor/lucide.min.js?v=20261019"></script>
+
+    <style>
+        /* La muestra sale cortada por abajo, como una hoja apoyada detrás del borde. */
+        .muestra { position: relative; height: 88vw; max-height: 34rem; }
+        .muestra img { position: absolute; top: 0; height: auto; max-width: none; background: #fff; box-shadow: 0 18px 40px rgba(15, 23, 60, .35); }
+        .muestra-a4 { left: 0; width: 78%; }
+        .muestra-ticket { right: 0; top: 2.5rem !important; width: 42%; }
+        @media (min-width: 1024px) {
+            .muestra { height: 34rem; max-height: none; }
+            .muestra-a4 { width: 80%; }
+            .muestra-ticket { width: 40%; top: 4rem !important; }
+        }
+
+        /* Fechas de la DNIT: lo que ya empezó queda apagado y la próxima resaltada (ver el script del final). */
+        .calendario { display: grid; gap: 0 1.5rem; }
+        .calendario li { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-top: 2px solid #bfdbfe; color: #1f2937; font-weight: 600; }
+        .calendario li span { font-weight: 500; color: #4b5563; }
+        .calendario li.paso { border-color: #e5e7eb; color: #6b7280; font-weight: 500; }
+        .calendario li.paso span { color: #6b7280; }
+        .calendario li.proxima { border-color: #2563eb; color: #1d4ed8; }
+        .calendario li.proxima span { color: #1d4ed8; }
+        @media (min-width: 768px) {
+            .calendario { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+            .calendario li { flex-direction: column; justify-content: flex-start; gap: .15rem; }
+        }
+
+        .comparacion th, .comparacion td { padding: .9rem 1rem; vertical-align: top; border-bottom: 1px solid #e5e7eb; color: #4b5563; }
+        .comparacion thead th { font-size: 1.125rem; color: #1f2937; }
+        .comparacion tbody th { padding-left: 0; font-weight: 600; color: #1f2937; white-space: nowrap; }
+        .comparacion .elegida { background: #eff6ff; color: #1f2937; }
+        @media (max-width: 639px) {
+            .comparacion thead { display: none; }
+            .comparacion tr, .comparacion tbody th, .comparacion td { display: block; }
+            .comparacion tbody th { border: 0; padding: 1.25rem 0 .5rem; }
+            .comparacion td { padding: .6rem .8rem; }
+            .comparacion td::before { content: attr(data-col); display: block; font-size: .875rem; color: #6b7280; }
+        }
+
+        .pasos { counter-reset: paso; display: grid; gap: 1.5rem; }
+        .pasos li { counter-increment: paso; display: grid; grid-template-columns: 2.5rem 1fr; }
+        .pasos li::before { content: counter(paso); font-size: 1.5rem; line-height: 1.75rem; font-weight: 700; color: #2563eb; grid-row: span 2; }
+        .pasos h3 { font-weight: 600; font-size: 1.125rem; color: #1f2937; }
+        .pasos p { grid-column: 2; color: #4b5563; }
+    </style>
+
+    <!-- Tailwind CSS compilado (reemplaza a cdn.tailwindcss.com). Se regenera con
+         `npm run build:css`. ⚠️ VA ULTIMO entre las hojas de estilo: asi lo ponia el
+         CDN, y de eso depende que Tailwind le gane a css/styles.css. Ver CLAUDE.md. -->
+    <link rel="stylesheet" href="css/tailwind.css?v=20261215">
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center h-11 space-x-2 rounded-lg hover:opacity-80 transition-opacity" aria-label="FlowPOS — ir al inicio">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i data-lucide="shopping-bag" class="text-white" width="24" height="24"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-800">FlowPOS</span>
+                </a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html#features" class="text-gray-600 hover:text-blue-600 transition">Características</a>
+                    <a href="planes.html" class="text-gray-600 hover:text-blue-600 transition">Planes</a>
+                    <a href="descargas.html" class="text-gray-600 hover:text-blue-600 transition">Descargas</a>
+                    <a href="activacion.html" class="text-gray-600 hover:text-blue-600 transition">Cómo empezar</a>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <a href="https://app.flowpos.com.py/" data-portal-link class="inline-flex items-center justify-center gap-1.5 text-gray-600 hover:text-blue-600 transition font-medium px-2 h-11 whitespace-nowrap">
+                        <i data-lucide="log-in" data-portal-icon width="18" height="18"></i>
+                        <span class="hidden sm:inline" data-portal-label>Ingresar</span>
+                    </a>
+                    <a href="descargas.html" class="bg-blue-600 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-blue-700 transition whitespace-nowrap">
+                        <span class="sm:hidden">Descargar</span>
+                        <span class="hidden sm:inline">Descargar Gratis</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+    <!-- Portada: la factura de verdad, hecha con el sistema. Muestra sin valor fiscal. -->
+    <section class="pt-28 bg-gradient-to-br from-blue-600 to-blue-800 text-white overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
+                <div class="lg:pb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-5">Hacé tus facturas electrónicas desde el navegador</h1>
+                    <p class="text-xl text-blue-100 mb-8 max-w-xl">
+                        Cargás la venta y FlowPOS la firma, la manda a la SET (hoy DNIT) y te deja la factura lista para imprimir. No hay que instalar nada.
+                    </p>
+                    <p class="mb-8">
+                        <span class="block text-3xl font-bold">Gs 99.000 por mes</span>
+                        <span class="block text-blue-100 mt-1">IVA incluido. Hasta 250 facturas y notas de crédito por mes.</span>
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="https://wa.me/595986708565?text=Hola%2C%20quiero%20contratar%20la%20Facturaci%C3%B3n%20electr%C3%B3nica%20de%20FlowPOS" class="bg-white text-blue-700 px-6 py-4 rounded-lg font-semibold hover:bg-blue-50 transition flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" width="20" height="20"></i>
+                            <span>Contratar por WhatsApp</span>
+                        </a>
+                        <a href="#requisitos" class="border-2 border-white text-white px-6 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-700 transition flex items-center justify-center">
+                            Qué necesito para empezar
+                        </a>
+                    </div>
+                </div>
+                <div class="muestra" role="img" aria-label="Muestra de una factura electrónica hecha con FlowPOS, en hoja A4 y en ticket, con su código QR. Dice que no tiene valor fiscal.">
+                    <img class="muestra-a4" src="assets/images/capturas/factura-electronica-a4-600.webp"
+                         srcset="assets/images/capturas/factura-electronica-a4-600.webp 600w, assets/images/capturas/factura-electronica-a4-1200.webp 1200w"
+                         sizes="(min-width: 1024px) 460px, 80vw" width="1200" height="1697" alt="">
+                    <img class="muestra-ticket" src="assets/images/capturas/factura-electronica-ticket-340.webp"
+                         srcset="assets/images/capturas/factura-electronica-ticket-340.webp 340w, assets/images/capturas/factura-electronica-ticket-680.webp 680w"
+                         sizes="(min-width: 1024px) 220px, 42vw" width="680" height="1704" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendario de la DNIT: Resolucion General 52/2026. Al salir una resolucion nueva, revisar las fechas. -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">¿Ya te toca facturar electrónicamente?</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mb-8">
+                    La DNIT está pasando a los negocios por grupos. Al día siguiente de la fecha de tu grupo, el timbrado de tus facturas en papel deja de servir.
+                </p>
+                <ol id="calendario" class="calendario">
+                    <li data-desde="2026-06-01"><time datetime="2026-06-01">1 de junio de 2026</time></li>
+                    <li data-desde="2026-09-01"><time datetime="2026-09-01">1 de setiembre de 2026</time></li>
+                    <li data-desde="2026-12-01"><time datetime="2026-12-01">1 de diciembre de 2026</time></li>
+                    <li data-desde="2027-03-02"><time datetime="2027-03-02">2 de marzo de 2027</time></li>
+                    <li data-desde="2027-06-01"><time datetime="2027-06-01">1 de junio de 2027</time></li>
+                    <li data-desde="2027-09-01"><time datetime="2027-09-01">1 de setiembre de 2027</time></li>
+                </ol>
+                <p class="text-gray-600 max-w-3xl mt-8">
+                    Para saber si estás en un grupo, mirá tu Buzón Marandu o la lista publicada en
+                    <a href="https://www.dnit.gov.py/" target="_blank" rel="noopener" class="text-blue-600 font-medium underline hover:text-blue-800">dnit.gov.py</a>.
+                    Si no te designaron, también podés pasarte por tu cuenta.
+                </p>
+                <p class="text-sm text-gray-500 mt-3">Fechas de la Resolución General DNIT 52/2026. Hay negocios designados antes, por otras resoluciones.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo se usa -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-5 gap-10 items-start">
+                <div class="lg:col-span-2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Una pantalla para facturar</h2>
+                    <dl class="space-y-5 text-gray-600">
+                        <div><dt class="font-semibold text-gray-800">Buscás el RUC y se completa solo</dt><dd>También podés facturar con cédula o sin nombre.</dd></div>
+                        <div><dt class="font-semibold text-gray-800">Tus productos y clientes quedan guardados</dt><dd>La próxima vez los elegís de la lista, con su precio y su IVA.</dd></div>
+                        <div><dt class="font-semibold text-gray-800">Contado o crédito</dt><dd>Con IVA 10%, 5% o exento en la misma factura.</dd></div>
+                        <div><dt class="font-semibold text-gray-800">Hoja A4 o ticket</dt><dd>Las dos salen con el código QR para consultarla.</dd></div>
+                        <div><dt class="font-semibold text-gray-800">¿Te equivocaste?</dt><dd>Anulás la factura dentro de las 48 horas, o hacés una nota de crédito por todo o por una parte.</dd></div>
+                    </dl>
+                </div>
+                <figure class="lg:col-span-3">
+                    <img src="assets/images/capturas/factura-electronica-nueva-683.webp"
+                         srcset="assets/images/capturas/factura-electronica-nueva-683.webp 683w, assets/images/capturas/factura-electronica-nueva-1366.webp 1366w"
+                         sizes="(min-width: 1024px) 680px, 100vw" width="1366" height="1051" loading="lazy" decoding="async"
+                         alt="Pantalla Nueva factura: cliente con cédula, tres productos con cantidad, precio e IVA, y el total de 490.500 guaraníes"
+                         class="w-full h-auto rounded-lg border border-gray-200">
+                    <figcaption class="text-sm text-gray-500 mt-3">La pantalla real, con datos inventados. Podés practicar así, sin valor fiscal, antes de empezar.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Papel o electrónica: la confusión más común. -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Factura en papel o electrónica</h2>
+                <p class="text-gray-600 text-lg mb-8">Son dos servicios distintos de FlowPOS.</p>
+                <table class="comparacion w-full max-w-5xl text-left">
+                    <thead>
+                        <tr><td></td><th scope="col">En papel</th><th scope="col" class="elegida">Electrónica</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Qué es</th><td data-col="En papel">Autoimpresor o preimpresa, con timbrado</td><td data-col="Electrónica" class="elegida">Un documento digital firmado, que la SET aprueba</td></tr>
+                        <tr><th scope="row">Cómo se contrata</th><td data-col="En papel">Viene en los planes <a href="planes.html" class="text-blue-600 underline hover:text-blue-800">Profesional y Total</a></td><td data-col="Electrónica" class="elegida">Plan aparte, Gs 99.000 por mes</td></tr>
+                        <tr><th scope="row">Dónde se usa</th><td data-col="En papel">En el FlowPOS instalado en tu computadora</td><td data-col="Electrónica" class="elegida">En el navegador, tengas o no FlowPOS instalado</td></tr>
+                        <tr><th scope="row">Internet</th><td data-col="En papel">No hace falta para facturar</td><td data-col="Electrónica" class="elegida">Hace falta</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-gray-600 mt-6">Por ahora van separadas: las ventas del FlowPOS de tu computadora no pasan solas a factura electrónica.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requisitos: es una secuencia de verdad, por eso va numerada. -->
+    <section id="requisitos" class="py-16 scroll-mt-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Qué necesitás para empezar</h2>
+                <p class="text-gray-600 text-lg mb-8">Son trámites tuyos, porque la factura sale a tu nombre. Si te trabás en alguno, escribinos.</p>
+                <ol class="pasos">
+                    <li><h3>RUC activo y al día</h3><p>Sin declaraciones ni pagos pendientes, y con tu clave de Marangatu.</p></li>
+                    <li><h3>Certificado digital con tu RUC</h3><p>Es tu firma. Se lo comprás a un prestador autorizado, no está incluido en nuestro precio.</p></li>
+                    <li><h3>Habilitación y timbrado electrónico</h3><p>Los pedís en Marangatu, como facturador electrónico.</p></li>
+                    <li><h3>Código de seguridad (CSC)</h3><p>Lo da la DNIT. Sirve para el código QR de cada factura.</p></li>
+                </ol>
+                <p class="text-gray-600 mt-8">Con eso cargás tus datos en FlowPOS, hacés unas facturas de prueba y empezás.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Preguntas frecuentes</h2>
+                <div class="border-t border-gray-200 max-w-4xl">
+                    <details class="border-b border-gray-200">
+                        <summary class="py-5 cursor-pointer font-semibold text-gray-800 flex justify-between items-center gap-4 hover:text-blue-700">
+                            <span>¿Tengo que tener FlowPOS instalado?</span>
+                            <i data-lucide="chevron-down" class="text-gray-400 flex-shrink-0" width="20" height="20"></i>
+                        </summary>
+                        <p class="pb-5 text-gray-600">No. La facturación electrónica se usa desde el navegador y se contrata sola. Si ya usás FlowPOS en tu computadora, podés tener los dos servicios con la misma cuenta.</p>
+                    </details>
+                    <details class="border-b border-gray-200">
+                        <summary class="py-5 cursor-pointer font-semibold text-gray-800 flex justify-between items-center gap-4 hover:text-blue-700">
+                            <span>¿La factura electrónica viene con mi plan de FlowPOS?</span>
+                            <i data-lucide="chevron-down" class="text-gray-400 flex-shrink-0" width="20" height="20"></i>
+                        </summary>
+                        <p class="pb-5 text-gray-600">No. Los planes Profesional y Total incluyen la factura en papel con timbrado, autoimpresor o preimpresa. La electrónica es un plan aparte de Gs 99.000 por mes.</p>
+                    </details>
+                    <details class="border-b border-gray-200">
+                        <summary class="py-5 cursor-pointer font-semibold text-gray-800 flex justify-between items-center gap-4 hover:text-blue-700">
+                            <span>¿Qué pasa si hago más de 250 facturas en un mes?</span>
+                            <i data-lucide="chevron-down" class="text-gray-400 flex-shrink-0" width="20" height="20"></i>
+                        </summary>
+                        <p class="pb-5 text-gray-600">Seguís facturando: no se corta. Te escribimos para ver qué te conviene.</p>
+                    </details>
+                    <details class="border-b border-gray-200">
+                        <summary class="py-5 cursor-pointer font-semibold text-gray-800 flex justify-between items-center gap-4 hover:text-blue-700">
+                            <span>¿La DNIT no tiene un sistema gratuito?</span>
+                            <i data-lucide="chevron-down" class="text-gray-400 flex-shrink-0" width="20" height="20"></i>
+                        </summary>
+                        <p class="pb-5 text-gray-600">Sí, se llama e-Kuatia'i y está pensado para contribuyentes pequeños, con un solo local y un solo punto de expedición. Si hacés pocas facturas, puede alcanzarte. FlowPOS te sirve si querés tus productos y clientes guardados y alguien que te responda por WhatsApp.</p>
+                    </details>
+                    <details class="border-b border-gray-200">
+                        <summary class="py-5 cursor-pointer font-semibold text-gray-800 flex justify-between items-center gap-4 hover:text-blue-700">
+                            <span>¿Qué pasa si el sistema de la SET no responde?</span>
+                            <i data-lucide="chevron-down" class="text-gray-400 flex-shrink-0" width="20" height="20"></i>
+                        </summary>
+                        <p class="pb-5 text-gray-600">La factura queda guardada y se vuelve a enviar sola. En la lista ves si está enviándose, aprobada o rechazada, y por qué.</p>
+                    </details>
+                    <details class="border-b border-gray-200">
+                        <summary class="py-5 cursor-pointer font-semibold text-gray-800 flex justify-between items-center gap-4 hover:text-blue-700">
+                            <span>¿Es seguro cargar mi certificado?</span>
+                            <i data-lucide="chevron-down" class="text-gray-400 flex-shrink-0" width="20" height="20"></i>
+                        </summary>
+                        <p class="pb-5 text-gray-600">Se guarda cifrado y se usa solamente para firmar tus facturas. La clave que lo abre está guardada en otro lugar.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="py-16 bg-blue-700 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Empezá a facturar electrónicamente</h2>
+                    <p class="text-blue-100 text-lg">Contanos en qué paso estás y vemos juntos qué te falta.</p>
+                </div>
+                <a href="https://wa.me/595986708565?text=Hola%2C%20quiero%20contratar%20la%20Facturaci%C3%B3n%20electr%C3%B3nica%20de%20FlowPOS" class="bg-white text-blue-700 px-6 py-4 rounded-lg font-semibold hover:bg-blue-50 transition flex items-center justify-center gap-2 whitespace-nowrap">
+                    <i data-lucide="message-circle" width="20" height="20"></i>
+                    <span>Contratar por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="text-white" width="24" height="24"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">FlowPOS</span>
+                    </div>
+                    <p class="text-sm">Sistema de Punto de Venta Profesional para tu negocio.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Producto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html#features" class="hover:text-blue-400 transition">Características</a></li>
+                        <li><a href="index.html#pricing" class="hover:text-blue-400 transition">Precios</a></li>
+                        <li><a href="planes.html" class="hover:text-blue-400 transition">Comparativa de planes</a></li>
+                        <li><a href="facturacion-electronica.html" class="text-blue-400">Facturación electrónica</a></li>
+                        <li><a href="descargas.html" class="hover:text-blue-400 transition">Descargas</a></li>
+                        <li><a href="activacion.html" class="hover:text-blue-400 transition">Cómo empezar</a></li>
+                        <li><a href="https://app.flowpos.com.py/" class="hover:text-blue-400 transition">Portal del cliente</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Recursos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="activacion.html" class="hover:text-blue-400 transition">Guía de primeros pasos</a></li>
+                        <li><a href="activacion.html#faq" class="hover:text-blue-400 transition">Preguntas frecuentes</a></li>
+                        <li><a href="descargas.html#novedades" class="hover:text-blue-400 transition">Novedades de la versión</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="mail" width="16" height="16"></i>
+                            <span>soporte@flowpos.com.py</span>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/595986708565?text=Hola%2C%20necesito%20ayuda%20con%20FlowPOS" class="flex items-center space-x-2 hover:text-blue-400 transition">
+                                <i data-lucide="message-circle" width="16" height="16"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2026 FlowPOS. Todos los derechos reservados.</p>
+                <p class="mt-2"><a href="privacidad.html" class="hover:text-blue-400 transition underline">Política de privacidad</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/595986708565?text=Hola%2C%20necesito%20ayuda%20con%20FlowPOS"
+       class="fixed bottom-6 right-6 bg-green-500 text-white w-16 h-16 rounded-full shadow-lg hover:bg-green-600 transition flex items-center justify-center z-50"
+       target="_blank">
+        <i data-lucide="message-circle" width="28" height="28"></i>
+    </a>
+
+    <script src="js/tracking.js?v=20261206"></script>
+    <script src="js/main.js?v=20261019"></script>
+    <script>
+        // Qué grupos ya empezaron y cuál es el próximo, según la fecha de hoy.
+        (() => {
+            const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' });
+            let falta = true;
+            document.querySelectorAll('#calendario li').forEach((li) => {
+                const nota = document.createElement('span');
+                if (li.dataset.desde <= hoy) { li.className = 'paso'; nota.textContent = 'Ya empezó'; }
+                else if (falta) { falta = false; li.className = 'proxima'; nota.textContent = 'La próxima fecha'; }
+                else return;
+                li.append(nota);
+            });
+        })();
+        // Lucide ahora va con `defer`, para que sus ~107 KB no frenen el pintado de
+        // la pagina. Un script con defer corre DESPUES de que termina de leerse el
+        // HTML, o sea despues de esta linea: si llamaramos a createIcons() aca nomas,
+        // `lucide` todavia no existiria y no se dibujaria ni un icono.
+        document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    </script>
+</body>
+</html>

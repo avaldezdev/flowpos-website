@@ -16,6 +16,7 @@ module.exports = {
   content: [
     './index.html',
     './planes.html',
+    './facturacion-electronica.html',
     './descargas.html',
     './activacion.html',
     './privacidad.html',

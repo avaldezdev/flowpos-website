@@ -124,9 +124,13 @@ Removed in favor of client-side download handling via `config.js`.
 
 ### Page Structure
 
-**Six pages** (this list said "three" long after the other three existed):
+**Seven pages** (this list said "three" long after the other three existed):
 1. `index.html` - Landing page (hero, 9 feature cards, screenshots, pricing, CTA)
 2. `planes.html` - Full plan comparison (~16 categories x 4 plans, one table)
+   `facturacion-electronica.html` - Plan aparte de facturación electrónica (Gs 99.000/mes,
+   fuente: `flowpos-cloud/apps/facturacion/src/plan.ts`). Las fechas del calendario salen de la
+   Resolución General DNIT 52/2026; revisarlas si sale otra. Las preguntas se copian en su JSON-LD.
+   Las imágenes son una factura de muestra, con datos inventados.
 3. `descargas.html` - Downloads page (OS detection, download buttons, release notes)
 4. `activacion.html` - Activation guide (7 steps) + the 8-question FAQ
 5. `privacidad.html` - Privacy policy (required by Meta and Google for ads)
@@ -250,7 +254,7 @@ El sitio no tiene build, así que estas cuatro cosas no se actualizan solas:
 
 1. **`sitemap.xml`** — al agregar o quitar una página `.html` de la raíz, agregarla/sacarla
    de la lista. `<lastmod>` se toca solo cuando el contenido cambia de verdad.
-   Hoy lista **5 URLs**: inicio, planes, descargas, activación y privacidad.
+   Hoy lista **6 URLs**: inicio, planes, facturación electrónica, descargas, activación y privacidad.
    ⚠️ `404.html` **no va**: es una página de error, lleva `noindex` y no se indexa.
 2. **`<link rel="canonical">`** — cada página lleva el suyo apuntando a
    `https://flowpos.com.py/<archivo>.html`. Es lo que evita que Google cuente como
