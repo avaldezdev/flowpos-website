@@ -452,8 +452,9 @@ las animaciones sigan saliendo.
 - connect-src: api.github.com, **api.flowpos.com.py** (session check for the
   "Mi cuenta" button), googletagmanager.com, google-analytics.com,
   analytics.google.com, stats.g.doubleclick.net, google.com, google.com.py,
-  td.doubleclick.net, googleads.g.doubleclick.net, googleadservices.com,
-  pagead2.googlesyndication.com, connect.facebook.net, facebook.com
+  td.doubleclick.net, **ad.doubleclick.net**, googleads.g.doubleclick.net,
+  googleadservices.com, pagead2.googlesyndication.com, connect.facebook.net,
+  facebook.com
 - frame-src: td.doubleclick.net, bid.g.doubleclick.net, googletagmanager.com,
   googleadservices.com, facebook.com
 
@@ -463,6 +464,16 @@ Google Ads, no de GA4.** Se agregaron el 2026-12-06, al pegar el `AW-` en
 `googletagmanager.com`. Pero el `gtag('event','conversion', …)` carga
 `conversion_async.js` de `googleadservices.com`, así que sin esas dos líneas las
 conversiones se bloquean **en silencio** — se paga la campaña y Ads informa cero.
+
+⚠️ **`ad.doubleclick.net` se agregó el 2026-12-15, y faltaba desde el día que se
+pegó el `AW-`.** Se descubrió mirando la consola del sitio **en vivo**, no del
+local: el navegador rechazaba `ad.doubleclick.net/ccm/s/collect`. Esa llamada no
+es la conversión en sí —esa va por `googleadservices.com` y nunca estuvo
+bloqueada— sino el cruce del visitante entre dominios con el que Ads afina la
+atribución. O sea que las conversiones se informaban, pero peor atribuidas, con
+la campaña pagando. **Moraleja: después de tocar `tracking.js` o de encender algo
+en Ads, abrir el sitio PUBLICADO y leer la consola.** Un dominio nuevo de Google
+aparece sin aviso y el único síntoma es una línea roja que nadie mira.
 
 ⚠️ The ad and analytics domains are already whitelisted **in both files**. Without
 them the pixels fail silently — the page looks fine and nothing is ever measured,

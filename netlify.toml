@@ -57,7 +57,8 @@
         https://www.googletagmanager.com https://www.google-analytics.com
         https://analytics.google.com https://stats.g.doubleclick.net
         https://www.google.com https://www.google.com.py
-        https://td.doubleclick.net https://googleads.g.doubleclick.net
+        https://td.doubleclick.net https://ad.doubleclick.net
+        https://googleads.g.doubleclick.net
         https://www.googleadservices.com https://pagead2.googlesyndication.com
         https://connect.facebook.net https://www.facebook.com;
       frame-src https://td.doubleclick.net https://bid.g.doubleclick.net
