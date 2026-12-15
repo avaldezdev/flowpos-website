@@ -97,7 +97,7 @@
     <!-- Tailwind CSS compilado (reemplaza a cdn.tailwindcss.com). Se regenera con
          `npm run build:css`. ⚠️ VA ULTIMO entre las hojas de estilo: asi lo ponia el
          CDN, y de eso depende que Tailwind le gane a css/styles.css. Ver CLAUDE.md. -->
-    <link rel="stylesheet" href="css/tailwind.css?v=20261215">
+    <link rel="stylesheet" href="css/tailwind.css?v=20261215b">
 
     <!-- Lucide Icons -->
     <script defer src="vendor/lucide.min.js?v=20261019"></script>
@@ -115,8 +115,9 @@
                 </a>
                 <div class="hidden md:flex space-x-6">
                     <a href="index.html" class="text-gray-600 hover:text-blue-600 transition">Inicio</a>
-                    <a href="index.html#features" class="text-gray-600 hover:text-blue-600 transition">Características</a>
+                    <a href="index.html#features" class="lg:hidden xl:inline text-gray-600 hover:text-blue-600 transition">Características</a>
                     <a href="index.html#pricing" class="text-gray-600 hover:text-blue-600 transition">Planes</a>
+                    <a href="facturacion-electronica.html" class="md:hidden lg:inline whitespace-nowrap text-gray-600 hover:text-blue-600 transition">Facturación electrónica</a>
                     <a href="descargas.html" class="text-gray-600 hover:text-blue-600 transition">Descargas</a>
                 </div>
                 <div class="flex items-center gap-2 sm:gap-4">

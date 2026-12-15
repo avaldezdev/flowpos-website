@@ -79,7 +79,7 @@
     <!-- Tailwind CSS compilado (reemplaza a cdn.tailwindcss.com). Se regenera con
          `npm run build:css`. ⚠️ VA ULTIMO entre las hojas de estilo: asi lo ponia el
          CDN, y de eso depende que Tailwind le gane a css/styles.css. Ver CLAUDE.md. -->
-    <link rel="stylesheet" href="css/tailwind.css?v=20261215">
+    <link rel="stylesheet" href="css/tailwind.css?v=20261215b">
 </head>
 <body class="bg-gray-50">
 
@@ -94,8 +94,9 @@
                     <span class="text-2xl font-bold text-gray-800">FlowPOS</span>
                 </a>
                 <div class="hidden md:flex space-x-6 items-center">
-                    <a href="index.html#features" class="text-gray-600 hover:text-blue-600 transition">Características</a>
+                    <a href="index.html#features" class="lg:hidden xl:inline text-gray-600 hover:text-blue-600 transition">Características</a>
                     <a href="planes.html" class="text-blue-600 font-semibold border-b-2 border-blue-600 pb-0.5">Planes</a>
+                    <a href="facturacion-electronica.html" class="md:hidden lg:inline whitespace-nowrap text-gray-600 hover:text-blue-600 transition">Facturación electrónica</a>
                     <a href="descargas.html" class="text-gray-600 hover:text-blue-600 transition">Descargas</a>
                     <a href="activacion.html" class="text-gray-600 hover:text-blue-600 transition">Cómo empezar</a>
                 </div>
