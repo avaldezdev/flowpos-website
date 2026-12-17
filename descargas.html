@@ -303,7 +303,7 @@
                     <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-blue-600">
                         <div class="flex justify-between items-start mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-gray-800">v3.15.0</h3>
+                                <h3 class="text-2xl font-semibold text-gray-800">v3.16.0</h3>
                                 <p class="text-gray-600">Diciembre 2026</p>
                             </div>
                             <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Actual</span>
@@ -317,15 +317,23 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-green-600 mt-1">•</span>
-                            <span><strong>Chat con soporte desde FlowPOS.</strong> El botón «Soporte» de la barra de título abre una conversación con el equipo de FlowPOS sin salir del sistema ni depender de un número de teléfono. Cuando te responden aparece un aviso y una burbuja con la foto y el nombre de quien te atiende; la burbuja se puede esconder y vuelve sola con el próximo mensaje. Lo ven todos los usuarios, y en las cajas conectadas en red llega a través del equipo servidor del local. Necesita internet y la instalación vinculada a tu cuenta.</span>
+                            <span><strong>Factura en hoja A4 con tres diseños para elegir.</strong> Clásico, Corporativo o Sobrio: en Configuración › Impresión los ves en miniatura, con los datos de tu negocio. Llevan el timbrado con su inicio y fin de vigencia, las columnas de exentas, 5% y 10%, y el total en letras. Valen también para notas de venta, pedidos y presupuestos. Al actualizar, tus hojas A4 salen con el diseño Clásico; si preferís el de antes, elegí «Simple».</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-green-600 mt-1">•</span>
-                            <span><strong>El mismo producto puede ir en una fila nueva.</strong> En Configuración › Ventas, «El mismo producto otra vez» elige entre sumar a la cantidad de su fila (como siempre) o agregar una fila nueva cada vez — útil cuando cada unidad lleva su propia nota o su propio precio. Vale en Ventas, en el modo clásico y en la grilla táctil.</span>
+                            <span><strong>Tus actividades económicas en la factura.</strong> Se cargan en Configuración › Empresa, una por línea, y salen debajo del nombre del negocio en las hojas A4.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-green-600 mt-1">•</span>
-                            <span><strong>Registro rápido de productos en la grilla táctil.</strong> Si buscás un producto que no existe, el formulario rápido aparece debajo del buscador, igual que en el modo clásico: lo creás con nombre y precio y entra directo al carrito. Funciona en Ventas y en Pedidos, y lo gobierna el mismo ajuste de Configuración que ya tenía (no está en el plan Gratuito).</span>
+                            <span><strong>Guardar el comprobante en PDF.</strong> La vista previa de impresión tiene un botón «Guardar PDF», listo para mandarlo por WhatsApp o correo.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-600 mt-1">•</span>
+                            <span><strong>Buscar el RUC sin descargar el padrón.</strong> Al cargar un cliente o un proveedor, escribís el RUC o la cédula y FlowPOS trae el nombre por internet. Te avisa si el contribuyente no está activo y, en proveedores, si ya lo tenías cargado. Sin internet usa el padrón descargado en tu computadora, si lo tenés.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-600 mt-1">•</span>
+                            <span><strong>Instalación nueva más simple.</strong> El asistente hace una pregunta por pantalla, muestra un resumen antes de crear nada y, si se cierra a mitad de camino, sigue donde quedó. «Recuperar mi negocio» está a la vista desde el principio.</span>
                         </li>
                             </ul>
                         </div>
@@ -337,19 +345,67 @@
                             <ul class="space-y-1 text-gray-700 ml-6">
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Una instalación nueva nace con las comandas del 1 al 12.</strong> Un restaurante puede empezar a tomar pedidos por comanda desde el primer día, sin crearlas a mano. Si ya tenías comandas, no se toca nada.</span>
+                            <span><strong>Clientes, proveedores y datos de la factura se cargan con el teclado.</strong> Enter pasa de un campo al otro, F2 guarda las fichas de clientes y proveedores, y ya no te pregunta el tipo de documento: lo deduce del número.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Formulario rápido de producto más difícil de equivocar.</strong> El código interno y el código de barras ya no se pueden tipear: se muestran como etiquetas, así un dígito de más o de menos no crea un producto que el lector después no encuentra. Si escaneás con el cursor en el nombre o en el precio, el código va a su lugar, y si ya es de otro producto te avisa. Nombre, precio y unidad quedan grandes y al frente, el formulario pasó a los colores del sistema y ya no parpadea mientras seguís escribiendo en el buscador. Vale en Ventas, Pedidos, Presupuestos y Compras, en el modo clásico y en la grilla táctil.</span>
+                            <span><strong>La orden de compra muestra el último costo que pagaste.</strong> El buscador trae la foto y el último costo de cada producto, avisa si ya está en la orden, y la pantalla entra completa en monitores chicos.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Buscador de productos en una sola pieza.</strong> La lista, la foto y el mínimo de la lista ahora van dentro del mismo recuadro, y mientras está abierto el carrito de atrás se oscurece para no confundirse. En pantallas chicas la ficha del producto baja debajo de la lista. Vale en Ventas, Pedidos y Presupuestos.</span>
+                            <span><strong>Vista previa más grande.</strong> El comprobante se ve en un tamaño cómodo antes de imprimir.</span>
                         </li>
                         <li class="flex items-start space-x-2">
                             <span class="text-blue-600 mt-1">•</span>
-                            <span><strong>Tu logo en el carrito vacío.</strong> Con el carrito vacío se ve el logo que cargaste en Configuración › Empresa (o el de FlowPOS si no cargaste ninguno). Desaparece con el primer producto.</span>
+                            <span><strong>Factura A4 sin líneas de firma, si no las usás.</strong> Se apagan en Configuración › Impresión, con «Espacio para firmas en A4».</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-blue-600 mt-1">•</span>
+                            <span><strong>Los mensajes del chat de soporte aparecen al instante.</strong> Podés seguir escribiendo mientras salen. Si uno no se pudo enviar, queda a la vista para reintentarlo.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-blue-600 mt-1">•</span>
+                            <span><strong>El aviso de versión nueva ya no se pierde.</strong> Podés pedirle que te lo recuerde en 2 horas, y te ofrece actualizar en momentos tranquilos: al cerrar la caja o en la pantalla del PIN. Nunca en medio de una venta.</span>
+                        </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-orange-700 mb-2 flex items-center space-x-2">
+                                <i data-lucide="wrench" width="18" height="18"></i>
+                                <span>Correcciones</span>
+                            </h4>
+                            <ul class="space-y-1 text-gray-700 ml-6">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>El Libro IVA y el RG90 incluyen las facturas del último día.</strong> Al pedir un período, las facturas del último día podían quedar afuera. Si volvés a sacar un mes que ya presentaste y tuvo facturas ese día, el total puede ser mayor: mostráselo a tu contador.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>Fechas correctas a la noche.</strong> Desde las 21:00, algunas operaciones, como las compras, quedaban con la fecha del día siguiente, y algunos vencimientos se mostraban un día antes. Ahora todo usa el día de Paraguay.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>La factura que sale de un ticket ya no dice «COPIA».</strong> Es la original y ahora se imprime como tal. Al reimprimirla después, sí lleva la marca.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>Total correcto en ventas con varias formas de pago.</strong> Al cobrar un pedido desde Balcón, o al reimprimir una venta, pagados mitad en efectivo y mitad por transferencia, por ejemplo, el papel mostraba como total sólo una parte. Ahora dice el total de la venta.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>Proveedor equivocado en Compras.</strong> Al crear un proveedor desde una compra, la compra podía quedar a nombre de otro. Ahora queda elegido el que acabás de crear.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>RUC guardado como cédula.</strong> Al cargar los datos de la factura a mano, un RUC podía guardarse como cédula y perder el dígito verificador.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>Recibir una compra con Enter.</strong> La recepción ahora se termina sin tocar el mouse.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-orange-600 mt-1">•</span>
+                            <span><strong>Flecha apretada en las listas.</strong> Al mantenerla, la lista se quedaba quieta y saltaba al soltar. Ahora avanza fila por fila.</span>
                         </li>
                             </ul>
                         </div>
@@ -365,6 +421,19 @@
                         </summary>
                         <div class="p-6 pt-0 space-y-6 border-t">
                             <!-- FLOWPOS:RELEASE:HISTORY:START -->
+                            <div class="border-l-4 border-gray-300 pl-4">
+                                <h3 class="text-lg font-semibold text-gray-800">v3.15.0</h3>
+                                <p class="text-sm text-gray-600 mb-2">Diciembre 2026</p>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• Chat con soporte desde FlowPOS. El botón «Soporte» de la barra de título abre una conversación con el equipo de FlowPOS sin salir del sistema ni depender de un número de teléfono. Cuando te responden aparece un aviso y una burbuja con la foto y el nombre de quien te atiende; la burbuja se puede esconder y vuelve sola con el próximo mensaje. Lo ven todos los usuarios, y en las cajas conectadas en red llega a través del equipo servidor del local. Necesita internet y la instalación vinculada a tu cuenta.</li>
+                        <li>• El mismo producto puede ir en una fila nueva. En Configuración › Ventas, «El mismo producto otra vez» elige entre sumar a la cantidad de su fila (como siempre) o agregar una fila nueva cada vez — útil cuando cada unidad lleva su propia nota o su propio precio. Vale en Ventas, en el modo clásico y en la grilla táctil.</li>
+                        <li>• Registro rápido de productos en la grilla táctil. Si buscás un producto que no existe, el formulario rápido aparece debajo del buscador, igual que en el modo clásico: lo creás con nombre y precio y entra directo al carrito. Funciona en Ventas y en Pedidos, y lo gobierna el mismo ajuste de Configuración que ya tenía (no está en el plan Gratuito).</li>
+                        <li>• Una instalación nueva nace con las comandas del 1 al 12. Un restaurante puede empezar a tomar pedidos por comanda desde el primer día, sin crearlas a mano. Si ya tenías comandas, no se toca nada.</li>
+                        <li>• Formulario rápido de producto más difícil de equivocar. El código interno y el código de barras ya no se pueden tipear: se muestran como etiquetas, así un dígito de más o de menos no crea un producto que el lector después no encuentra. Si escaneás con el cursor en el nombre o en el precio, el código va a su lugar, y si ya es de otro producto te avisa. Nombre, precio y unidad quedan grandes y al frente, el formulario pasó a los colores del sistema y ya no parpadea mientras seguís escribiendo en el buscador. Vale en Ventas, Pedidos, Presupuestos y Compras, en el modo clásico y en la grilla táctil.</li>
+                        <li>• Buscador de productos en una sola pieza. La lista, la foto y el mínimo de la lista ahora van dentro del mismo recuadro, y mientras está abierto el carrito de atrás se oscurece para no confundirse. En pantallas chicas la ficha del producto baja debajo de la lista. Vale en Ventas, Pedidos y Presupuestos.</li>
+                        <li>• Tu logo en el carrito vacío. Con el carrito vacío se ve el logo que cargaste en Configuración › Empresa (o el de FlowPOS si no cargaste ninguno). Desaparece con el primer producto.</li>
+                                </ul>
+                            </div>
                             <div class="border-l-4 border-gray-300 pl-4">
                                 <h3 class="text-lg font-semibold text-gray-800">v3.14.0</h3>
                                 <p class="text-sm text-gray-600 mb-2">Diciembre 2026</p>
